@@ -1,0 +1,180 @@
+"<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dr. Salud — Consultorio Médico</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet"/>
+
+  <!-- COMMIT 1: Variables y base -->
+  <style>
+    :root {
+      --blue:   #2A6FDB;
+      --lblue:  #EBF2FF;
+      --teal:   #1ABCB0;
+      --dark:   #0F1F3D;
+      --gray:   #64748B;
+      --white:  #FFFFFF;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #F8FAFF; color: var(--dark); }
+  </style>
+
+  <!-- COMMIT 2: Header y Hero -->
+  <style>
+    header {
+      background: var(--white);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 3rem;
+      box-shadow: 0 2px 12px rgba(42,111,219,.1);
+      position: sticky; top: 0; z-index: 10;
+    }
+    .logo { font-family: 'Merriweather', serif; font-size: 1.4rem; color: var(--blue); }
+    .logo span { color: var(--teal); }
+    nav a {
+      color: var(--gray); text-decoration: none;
+      font-size: .88rem; font-weight: 600;
+      margin-left: 1.8rem; transition: color .2s;
+    }
+    nav a:hover { color: var(--blue); }
+
+    .hero {
+      background: linear-gradient(135deg, var(--blue) 0%, #1A4FA0 100%);
+      color: var(--white);
+      padding: 5rem 3rem;
+      text-align: center;
+    }
+    .hero p.tag {
+      font-size: .78rem; letter-spacing: .15em; text-transform: uppercase;
+      background: rgba(255,255,255,.15); display: inline-block;
+      padding: .3rem 1rem; border-radius: 999px; margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.2; margin-bottom: 1rem;
+    }
+    .hero p.sub { font-size: 1rem; opacity: .8; max-width: 420px; margin: 0 auto 2rem; line-height: 1.6; }
+    .btn {
+      display: inline-block; padding: .85rem 2rem;
+      background: var(--teal); color: #fff;
+      font-weight: 700; border-radius: 8px;
+      text-decoration: none; transition: filter .2s;
+    }
+    .btn:hover { filter: brightness(1.1); }
+  </style>
+
+  <!-- COMMIT 3: Servicios -->
+  <style>
+    .services { padding: 4rem 3rem; max-width: 1000px; margin: 0 auto; }
+    .services h2 {
+      font-family: 'Merriweather', serif;
+      font-size: 1.7rem; color: var(--dark);
+      text-align: center; margin-bottom: 2.5rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 1.4rem;
+    }
+    .card {
+      background: var(--white); border-radius: 14px;
+      padding: 1.8rem 1.4rem; text-align: center;
+      box-shadow: 0 4px 18px rgba(42,111,219,.08);
+      border-top: 4px solid var(--blue);
+      transition: transform .25s;
+    }
+    .card:hover { transform: translateY(-5px); }
+    .card .icon { font-size: 2.5rem; margin-bottom: .8rem; }
+    .card h3 { font-size: 1rem; font-weight: 700; color: var(--dark); margin-bottom: .4rem; }
+    .card p  { font-size: .82rem; color: var(--gray); line-height: 1.55; }
+  </style>
+
+  <!-- COMMIT 4: Contacto y footer -->
+  <style>
+    .contact {
+      background: var(--lblue);
+      padding: 3.5rem 3rem; text-align: center;
+    }
+    .contact h2 {
+      font-family: 'Merriweather', serif;
+      font-size: 1.6rem; color: var(--dark); margin-bottom: .6rem;
+    }
+    .contact p { color: var(--gray); font-size: .92rem; margin-bottom: 1.8rem; }
+    .info-row {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem;
+    }
+    .info-item {
+      background: var(--white); border-radius: 10px;
+      padding: 1rem 1.5rem; font-size: .88rem; font-weight: 600;
+      color: var(--blue); box-shadow: 0 2px 10px rgba(42,111,219,.1);
+    }
+
+    footer {
+      background: var(--dark); color: rgba(255,255,255,.5);
+      text-align: center; padding: 1.5rem;
+      font-size: .8rem;
+    }
+    footer strong { color: var(--teal); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Dr.<span>Salud</span></div>
+    <nav>
+      <a href="#services">Servicios</a>
+      <a href="#contact">Contacto</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="tag">🩺 Consultorio Médico General</p>
+    <h1>Tu salud en<br>buenas manos</h1>
+    <p class="sub">Atención personalizada, diagnósticos precisos y el cuidado que mereces.</p>
+    <a href="#contact" class="btn">Agendar cita →</a>
+  </section>
+
+  <section class="services" id="services">
+    <h2>Nuestros Servicios</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">🫀</div>
+        <h3>Cardiología</h3>
+        <p>Control de presión arterial, electrocardiogramas y evaluación cardiovascular.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🧬</div>
+        <h3>Análisis Clínicos</h3>
+        <p>Laboratorio completo con resultados en 24 horas directamente a tu correo.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🩻</div>
+        <h3>Radiología</h3>
+        <p>Radiografías digitales y ecografías con equipos de última generación.</p>
+      </div>
+      <div class="card">
+        <div class="icon">💊</div>
+        <h3>Medicina General</h3>
+        <p>Consultas, chequeos preventivos y seguimiento continuo de tu salud.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>📍 Encuéntranos</h2>
+    <p>Estamos disponibles de lunes a domingo para atenderte.</p>
+    <div class="info-row">
+      <div class="info-item">📞 +591 2 234-5678</div>
+      <div class="info-item">🕘 Lun–Vie 8:00–18:00</div>
+      <div class="info-item">📧 citas@drsalud.bo</div>
+      <div class="info-item">📍 La Paz, Bolivia</div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 <strong>Dr.Salud</strong> — Todos los derechos reservados</p>
+  </footer>
+
+</body>
+</html>" > index.html
